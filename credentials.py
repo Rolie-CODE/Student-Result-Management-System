@@ -1,4 +1,4 @@
-from storage import student
+from storage import student, save_data,load_data
 
 def sign_up():
     student_id = input("Enter student id: ")
@@ -6,24 +6,25 @@ def sign_up():
     student[student_id] = {
         "pin" : pin
     }
-    print("Account created successfully")
+    save_data()
+    return "Account created successfully"
 
 
 def sign_in_student():
-    student_id = input("Enter student id: ")
+    load_data()
+    student_id = (input("Enter student id: "))
 
     while True:
-        if student_id != student[student_id]:
-            print("Account does not exist")
-            break
+        if student_id not in student:
+            return "Account does not exist"
         
         else:
             pin = input("Enter 4 digit pin: ")
 
-            if pin != student_id[student_id]["pin"]:
-                print("Incorrect pin, try again!")
-                continue
+            if pin != student[student_id]["pin"]:
+                return "Incorrect pin, try again!"
+            
 
             else:
-                print("Signed In Successfully")
+                return "Signed In Successfully"
 
