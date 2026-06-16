@@ -1,4 +1,5 @@
 from storage import student, save_data,load_data
+from admin_config import ADMIN_USERNAME, ADMIN_PIN
 
 def sign_up():
     student_id = input("Enter student id: ")
@@ -27,4 +28,19 @@ def sign_in_student():
 
             else:
                 return "Signed In Successfully"
+            
+def sign_in_administrator():
+    admin_id = input("Enter admin id: ")
+    if admin_id == ADMIN_USERNAME:
+        
+        admin_pin = input("Enter 4 digit pin: ")
+        if admin_pin == ADMIN_PIN:
+            return "Logged in successfully"
+        
+        else:
+            return "Invalid Pin"
+    
+    else:
+        return "Invalid ID"
+
 
